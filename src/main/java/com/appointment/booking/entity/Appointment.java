@@ -7,6 +7,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+
 @Entity
 public class Appointment {
     public Appointment() {
@@ -26,12 +29,14 @@ public class Appointment {
     public void setEmail(String email) {
         this.email = email;
     }
-    public void setAppointmentDate(String appointmentDate) {
+    public void setAppointmentDate(LocalDate appointmentDate) {
         this.appointmentDate = appointmentDate;
     }
-    public void setAppointmentTime(String appointmentTime) {
+
+    public void setAppointmentTime(LocalTime appointmentTime) {
         this.appointmentTime = appointmentTime;
     }
+    
     public void setReason(String reason) {
         this.reason = reason;
     }
@@ -47,10 +52,10 @@ public class Appointment {
     public String getEmail() {
         return email;
     }
-    public String getAppointmentDate() {
+    public LocalDate getAppointmentDate() {
         return appointmentDate;
     }
-    public String getAppointmentTime() {
+    public LocalTime getAppointmentTime() {
         return appointmentTime;
     }
     public String getReason() {
@@ -61,9 +66,9 @@ public class Appointment {
     }
     private String customerName;
     private String email;
-    private String appointmentDate;
-    private String appointmentTime;
+    private LocalDate appointmentDate;
+    private LocalTime appointmentTime;
     private String reason;
     private String status;
-
 }
+
