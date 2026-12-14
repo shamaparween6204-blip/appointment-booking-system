@@ -45,14 +45,20 @@ public Optional<Appointment> updateAppointment(Long id, Appointment updatedAppoi
 
     return Optional.empty();
 }
-public boolean deleteAppointment(Long id) {
+public Optional<Appointment> cancelAppointment(Long id) {
 
-    if (appointmentRepository.existsById(id)) {
+    Optional<Appointment> existingAppointment =
+            appointmentRepository.findById(id);
 
-        appointmentRepository.deleteById(id);
-        return true;
+    if (existingAppointment.isPresent()) {
+
+        Appointment appointment = existingAppointment.get();
+
+        appointment.setStatus("CANCELLED");
+
+        return Optional.of(appointmentRepository.save(appointment));
     }
 
-    return false;
+    return Optional.empty();
 }
 }

@@ -15,6 +15,7 @@ import java.util.Optional;
 
 
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 @RestController
 @RequestMapping("/api/appointments")
@@ -45,5 +46,9 @@ public Optional<Appointment> updateAppointment(
         @RequestBody Appointment appointment) {
 
     return appointmentService.updateAppointment(id, appointment);
+}
+@DeleteMapping("/{id}")
+public Optional<Appointment> cancelAppointment(@PathVariable Long id) {
+    return appointmentService.cancelAppointment(id);
 }
 }
