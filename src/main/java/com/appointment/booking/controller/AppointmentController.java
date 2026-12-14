@@ -3,19 +3,14 @@ package com.appointment.booking.controller;
 import com.appointment.booking.entity.Appointment;
 import com.appointment.booking.service.AppointmentService;
 
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.GetMapping;
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import org.springframework.web.bind.annotation.PathVariable;
-import java.util.Optional;
-
-
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
 
 @RestController
 @RequestMapping("/api/appointments")
@@ -23,32 +18,61 @@ public class AppointmentController {
 
     private final AppointmentService appointmentService;
 
-    public AppointmentController(AppointmentService appointmentService) {
+    public AppointmentController(
+            AppointmentService appointmentService) {
+
         this.appointmentService = appointmentService;
     }
 
+    // Create appointment
     @PostMapping
-    public Appointment createAppointment(@RequestBody Appointment appointment) {
-        return appointmentService.createAppointment(appointment);
+    public ResponseEntity<Appointment> createAppointment(
+            @Valid @RequestBody Appointment appointment) {
+
+        Appointment savedAppointment =
+                appointmentService.createAppointment(appointment);
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(savedAppointment);
     }
 
+    // Get all appointments
     @GetMapping
-    public List<Appointment> getAllAppointments() {
-        return appointmentService.getAllAppointments();
-    }
-    @GetMapping("/{id}")
-public Optional<Appointment> getAppointmentById(@PathVariable Long id) {
-    return appointmentService.getAppointmentById(id);
-}
-@PutMapping("/{id}")
-public Optional<Appointment> updateAppointment(
-        @PathVariable Long id,
-        @RequestBody Appointment appointment) {
+    public ResponseEntity<List<Appointment>> getAllAppointments() {
 
-    return appointmentService.updateAppointment(id, appointment);
-}
-@DeleteMapping("/{id}")
-public Optional<Appointment> cancelAppointment(@PathVariable Long id) {
-    return appointmentService.cancelAppointment(id);
-}
+        return ResponseEntity.ok(
+                appointmentService.getAllAppointments()
+        );
+    }
+
+    // Get appointment by ID
+    @GetMapping("/{id}")
+    public ResponseEntity<Appointment> getAppointmentById(
+            @PathVariable Long id) {
+
+        return appointmentService.getAppointmentById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    // Update appointment
+    @PutMapping("/{id}")
+    public ResponseEntity<Appointment> updateAppointment(
+            @PathVariable Long id,
+            @Valid @RequestBody Appointment appointment) {
+
+        return appointmentService.updateAppointment(id, appointment)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    // Cancel appointment
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Appointment> cancelAppointment(
+            @PathVariable Long id) {
+
+        return appointmentService.cancelAppointment(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
 }

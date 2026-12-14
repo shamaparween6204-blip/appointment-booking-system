@@ -10,6 +10,12 @@ import jakarta.persistence.Id;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.Pattern;
+
 @Entity
 public class Appointment {
     public Appointment() {
@@ -64,11 +70,26 @@ public class Appointment {
     public String getStatus() {
         return status;
     }
-    private String customerName;
-    private String email;
-    private LocalDate appointmentDate;
-    private LocalTime appointmentTime;
-    private String reason;
-    private String status;
+    @NotBlank(message = "Customer name is required")
+private String customerName;
+
+@NotBlank(message = "Email is required")
+@Email(message = "Please enter a valid email")
+private String email;
+
+@NotNull(message = "Appointment date is required")
+@FutureOrPresent(message = "Appointment date cannot be in the past")
+private LocalDate appointmentDate;
+
+@NotNull(message = "Appointment time is required")
+private LocalTime appointmentTime;
+
+@NotBlank(message = "Reason is required")
+private String reason;
+
+@NotBlank(message = "Status is required")
+@Pattern(regexp = "BOOKED|CANCELLED",
+         message = "Status must be BOOKED or CANCELLED")
+private String status;
 }
 
