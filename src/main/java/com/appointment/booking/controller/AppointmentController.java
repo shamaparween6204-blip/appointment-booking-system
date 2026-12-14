@@ -13,6 +13,9 @@ import java.util.List;
 import org.springframework.web.bind.annotation.PathVariable;
 import java.util.Optional;
 
+
+import org.springframework.web.bind.annotation.PutMapping;
+
 @RestController
 @RequestMapping("/api/appointments")
 public class AppointmentController {
@@ -36,5 +39,11 @@ public class AppointmentController {
 public Optional<Appointment> getAppointmentById(@PathVariable Long id) {
     return appointmentService.getAppointmentById(id);
 }
+@PutMapping("/{id}")
+public Optional<Appointment> updateAppointment(
+        @PathVariable Long id,
+        @RequestBody Appointment appointment) {
 
+    return appointmentService.updateAppointment(id, appointment);
+}
 }
