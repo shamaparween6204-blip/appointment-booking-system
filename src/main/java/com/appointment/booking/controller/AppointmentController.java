@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.List;
+import org.springframework.web.bind.annotation.PathVariable;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/appointments")
@@ -30,5 +32,9 @@ public class AppointmentController {
     public List<Appointment> getAllAppointments() {
         return appointmentService.getAllAppointments();
     }
+    @GetMapping("/{id}")
+public Optional<Appointment> getAppointmentById(@PathVariable Long id) {
+    return appointmentService.getAppointmentById(id);
+}
 
 }
