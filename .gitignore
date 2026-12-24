@@ -34,3 +34,10 @@ build/
 
 # Local database credentials
 src/main/resources/application-local.properties
+
+# React frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
