@@ -1,12 +1,35 @@
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import AppointmentForm from './components/AppointmentForm'
 import AppointmentTable from './components/AppointmentTable'
 import './App.css'
 
 function App() {
   const [appointments, setAppointments] = useState([])
+  const [loading, setLoading] = useState(true)
+const [error, setError] = useState('')
 
+useEffect(() => {
+  async function fetchAppointments() {
+    try {
+      const response = await fetch('http://localhost:8080/api/appointments')
+
+      if (!response.ok) {
+        throw new Error('Failed to fetch appointments')
+      }
+
+      const data = await response.json()
+
+      setAppointments(data)
+    } catch (error) {
+      setError(error.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  fetchAppointments()
+}, [])
   const [customerName, setCustomerName] = useState('')
   const [email, setEmail] = useState('')
   const [appointmentDate, setAppointmentDate] = useState('')
@@ -41,38 +64,87 @@ function App() {
     setEditingId(null)
   }
 
-  function handleSubmit(event) {
-    event.preventDefault()
+  
+async function handleSubmit(event) {
+  event.preventDefault()
 
-    const appointmentData = {
-      customerName,
-      email,
-      appointmentDate,
-      appointmentTime,
-      reason,
-      status: 'BOOKED',
-    }
+  const appointmentData = {
+    customerName,
+    email,
+    appointmentDate,
+    appointmentTime,
+    reason,
+    status: 'BOOKED',
+  }
 
-    if (editingId !== null) {
-      setAppointments((previous) =>
-        previous.map((appointment) =>
-          appointment.id === editingId
-            ? { ...appointment, ...appointmentData }
-            : appointment
-        )
-      )
-    } else {
-      setAppointments((previous) => [
-        ...previous,
-        {
-          id: Date.now(),
-          ...appointmentData,
+  // Editing will be connected to the backend separately.
+  
+if (editingId !== null) {
+  try {
+    const response = await fetch(
+      `http://localhost:8080/api/appointments/${editingId}`,
+      {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
         },
-      ])
+        body: JSON.stringify(appointmentData),
+      }
+    )
+
+    if (!response.ok) {
+      const errorMessage = await response.text()
+      throw new Error(errorMessage || 'Failed to update appointment')
     }
+
+    const updatedAppointment = await response.json()
+
+    setAppointments((previous) =>
+      previous.map((appointment) =>
+        appointment.id === editingId
+          ? updatedAppointment
+          : appointment
+      )
+    )
 
     resetForm()
+    alert('Appointment updated successfully!')
+  } catch (error) {
+    alert(error.message)
   }
+
+  return
+}
+
+
+  // Send new appointment to Spring Boot.
+  try {
+    const response = await fetch('http://localhost:8080/api/appointments', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(appointmentData),
+    })
+
+    if (!response.ok) {
+      const errorMessage = await response.text()
+      throw new Error(errorMessage || 'Failed to create appointment')
+    }
+
+    const savedAppointment = await response.json()
+
+    // Add the appointment returned by the backend to React state.
+    setAppointments((previous) => [...previous, savedAppointment])
+
+    resetForm()
+
+    alert('Appointment created successfully!')
+  } catch (error) {
+    alert(error.message)
+  }
+}
+
 
   function handleEdit(appointment) {
     setCustomerName(appointment.customerName)
@@ -85,15 +157,37 @@ function App() {
     scrollToBooking()
   }
 
-  function handleCancel(id) {
+  
+async function handleCancel(id) {
+  try {
+    const response = await fetch(
+      `http://localhost:8080/api/appointments/${id}`,
+      {
+        method: 'DELETE',
+      }
+    )
+
+    if (!response.ok) {
+      const errorMessage = await response.text()
+      throw new Error(errorMessage || 'Failed to cancel appointment')
+    }
+
+    const cancelledAppointment = await response.json()
+
     setAppointments((previous) =>
       previous.map((appointment) =>
         appointment.id === id
-          ? { ...appointment, status: 'CANCELLED' }
+          ? cancelledAppointment
           : appointment
       )
     )
+
+    alert('Appointment cancelled successfully!')
+  } catch (error) {
+    alert(error.message)
   }
+}
+
 
   return (
     <div className="app-container">
@@ -168,16 +262,22 @@ function App() {
         </section>
 
         <section className="page-section appointments-section">
-          <AppointmentTable
-            appointments={appointments}
-            search={search}
-            setSearch={setSearch}
-            activeFilter={activeFilter}
-            setActiveFilter={setActiveFilter}
-            onEdit={handleEdit}
-            onCancel={handleCancel}
-          />
-        </section>
+  {loading && <p>Loading appointments...</p>}
+
+  {error && <p style={{ color: 'red' }}>{error}</p>}
+
+  {!loading && !error && (
+    <AppointmentTable
+      appointments={appointments}
+      search={search}
+      setSearch={setSearch}
+      activeFilter={activeFilter}
+      setActiveFilter={setActiveFilter}
+      onEdit={handleEdit}
+      onCancel={handleCancel}
+    />
+  )}
+</section>
 
         <footer className="footer">
           <p>AppointEase · Appointment Management System</p>
