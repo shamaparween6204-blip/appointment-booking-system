@@ -1,16 +1,111 @@
-# React + Vite
+# AppointEase – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This folder contains the React frontend of **AppointEase**, a full-stack Appointment Booking System.
 
-Currently, two official plugins are available:
+The frontend provides an interactive dashboard that communicates with the Spring Boot backend through REST APIs.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Dashboard with appointment statistics.
+- Appointment booking form.
+- View all appointments in a table.
+- Create and update appointments.
+- Cancel appointments.
+- Search appointments by customer name, email, or reason.
+- Filter appointments by booking status.
+- Display success and error messages.
+- Responsive user interface.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technology Stack
 
-## Expanding the ESLint configuration
+- React
+- JavaScript
+- HTML5
+- CSS3
+- Vite
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Project Structure
+
+```text
+frontend/
+│
+├── public/
+│
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── AppointmentForm.jsx
+│   │   ├── AppointmentTable.jsx
+│   │   ├── Customer.jsx
+│   │   ├── Header.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── Sidebar.jsx
+│   │   └── StatsCard.jsx
+│   │
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+│
+├── package.json
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Spring Boot backend running locally
+
+### 1. Navigate to the frontend directory
+
+From the project root:
+
+```bash
+cd frontend
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Start the development server
+
+```bash
+npm run dev
+```
+
+Vite will display the local development URL in the terminal. By default, it is:
+
+`http://localhost:5173`
+
+### 4. Build for production
+
+```bash
+npm run build
+```
+
+## Backend Integration
+
+The React frontend communicates with the Spring Boot backend using REST APIs.
+
+**Backend base URL:**
+
+`http://localhost:8080/api/appointments`
+
+Make sure the backend and PostgreSQL database are running before using the appointment management features.
+
+## Related Project
+
+For the complete project documentation, backend setup, database configuration, and REST API details, see the [main project README](../README.md).
+
+## Author
+
+**Shama Parween**
+
+- [GitHub](https://github.com/shamaparween6204-blip)
+- [LinkedIn](https://www.linkedin.com/in/shama-parween-42357729a/)
