@@ -41,3 +41,10 @@ frontend/dist/
 frontend/.env
 frontend/.env.*
 !frontend/.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
