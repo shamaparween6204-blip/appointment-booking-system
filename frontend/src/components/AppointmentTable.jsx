@@ -61,6 +61,18 @@ function AppointmentTable({
             value={search}
             onChange={(event) => setSearch(event.target.value)}
           />
+
+          {search && (
+            <button
+              type="button"
+              className="clear-search"
+              onClick={() => setSearch('')}
+              aria-label="Clear search"
+              title="Clear search"
+            >
+              ×
+            </button>
+          )}
         </div>
       </div>
 

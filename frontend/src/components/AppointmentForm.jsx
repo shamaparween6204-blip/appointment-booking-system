@@ -21,13 +21,16 @@ function AppointmentForm({
       <div className="card-heading">
         <div>
           <span className="section-kicker">BOOKING DETAILS</span>
-          <h3>{editingId ? 'Update appointment' : 'Create a new appointment'}</h3>
+          <h3>
+            {editingId ? 'Update appointment' : 'Create a new appointment'}
+          </h3>
           <p>Enter the customer details and preferred schedule.</p>
         </div>
       </div>
 
       <form onSubmit={onSubmit}>
         <div className="form-grid">
+
           <div className="form-group">
             <label>Customer name</label>
             <input
@@ -62,13 +65,16 @@ function AppointmentForm({
           </div>
 
           <div className="form-group">
-            <label>Appointment time</label>
+            <label>Appointment time (AM/PM)</label>
             <input
               type="time"
               value={appointmentTime}
               onChange={e => setAppointmentTime(e.target.value)}
               required
             />
+            <small>
+              Please check AM or PM carefully before booking.
+            </small>
           </div>
 
           <div className="form-group full-width">
@@ -80,15 +86,22 @@ function AppointmentForm({
               required
             />
           </div>
+
         </div>
 
         <div className="form-footer">
-          <button type="button" className="btn-secondary" onClick={onReset}>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={onReset}
+          >
             Clear form
           </button>
 
           <button type="submit" className="btn-primary">
-            {editingId ? 'Update appointment →' : 'Confirm booking →'}
+            {editingId
+              ? 'Update appointment →'
+              : 'Confirm booking →'}
           </button>
         </div>
       </form>
