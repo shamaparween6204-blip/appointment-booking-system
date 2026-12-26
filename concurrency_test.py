@@ -35,13 +35,13 @@ with ThreadPoolExecutor(max_workers=2) as executor:
     future1 = executor.submit(
         book_appointment,
         "Customer One",
-        "one@gmail.com"
+        "customer1@example.com"
     )
 
     future2 = executor.submit(
         book_appointment,
         "Customer Two",
-        "two@gmail.com"
+        "customer2@example.com"
     )
 
     print(future1.result())

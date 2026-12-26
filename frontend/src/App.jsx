@@ -4,6 +4,12 @@ import AppointmentForm from './components/AppointmentForm'
 import AppointmentTable from './components/AppointmentTable'
 import './App.css'
 
+// API configuration for local development and deployment.
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
+
+const API_APPOINTMENTS_URL = `${API_BASE_URL}/api/appointments`
+
 // Extract a readable error message from Spring Boot.
 async function getErrorMessage(response, fallback) {
   const responseText = await response.text()
@@ -66,9 +72,7 @@ function App() {
   useEffect(() => {
     async function fetchAppointments() {
       try {
-        const response = await fetch(
-          'http://localhost:8080/api/appointments'
-        )
+        const response = await fetch(API_APPOINTMENTS_URL)
 
         if (!response.ok) {
           throw new Error('Failed to fetch appointments')
@@ -130,7 +134,7 @@ function App() {
       // UPDATE APPOINTMENT
       if (editingId !== null) {
         const response = await fetch(
-          `http://localhost:8080/api/appointments/${editingId}`,
+          `${API_APPOINTMENTS_URL}/${editingId}`,
           {
             method: 'PUT',
             headers: {
@@ -171,7 +175,7 @@ function App() {
 
       // CREATE NEW APPOINTMENT
       const response = await fetch(
-        'http://localhost:8080/api/appointments',
+        API_APPOINTMENTS_URL,
         {
           method: 'POST',
           headers: {
@@ -234,7 +238,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/appointments/${id}`,
+        `${API_APPOINTMENTS_URL}/${id}`,
         {
           method: 'DELETE',
         }
